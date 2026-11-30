@@ -1,4 +1,4 @@
 output "instance" {
-    value = aws_instance.ssm_test.id
-  
+  value = aws_instance.ssm_test.id
+
 }

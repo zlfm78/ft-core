@@ -13,20 +13,63 @@ provider "aws" {
   region = "ap-northeast-2"
   default_tags {
     tags = {
-    Organization = local.org 
-    Project = local.project
-    ManagedBy = "Terraform"
+      Organization = local.org
+      Project      = local.project
+      ManagedBy    = "Terraform"
     }
   }
 }
 
 locals {
-  org = "tf-core"
-  project = "as01"
+  org       = "tf-core"
+  project   = "as01"
   namespace = local.project
-  vpc_name = main
-  cidr_block = "10.0.0.0/16"
-  sg_name = "web"
-  desc = "as01 web security group"
+  vpc = {
+    name       = "main"
+    cidr_block = "10.0.0.0/16"
+  }
+  sg = {
+    name        = "web"
+    description = "as01 web security group"
+  }
 }
 
+resource "aws_vpc" "main" {
+
+  cidr_block           = local.vpc.cidr_block
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
+  tags = {
+    Name = "${local.project}-vpc-${local.vpc.name}"
+  }
+}
+
+resource "aws_security_group" "web" {
+  name        = "${local.project}-sg-${local.sg.name}"
+  description = local.sg.description
+
+  vpc_id = aws_vpc.main.id
+
+  tags = {
+    Name    = "as01-sg-web"
+    Role    = "web"
+    Project = "as01-web"
+  }
+}
+
+
+output "vpc" {
+  value = {
+    id         = aws_vpc.main.id
+    cidr_block = aws_vpc.main.cidr_block
+  }
+}
+
+output "sg" {
+  value = {
+    id     = aws_security_group.web.id
+    name   = aws_security_group.web.name
+    vpc_id = aws_security_group.web.vpc_id
+  }
+}

@@ -21,9 +21,9 @@ locals {
     policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
   }
   instanc = {
-    name          = "ssm_test"
-    ami           = "ami-0c003e98ceffee43e"
-    instance_type = "t3.small"
+    name                        = "ssm_test"
+    ami                         = "ami-0c003e98ceffee43e"
+    instance_type               = "t3.small"
     associate_public_ip_address = true
 
     allow_access = {
