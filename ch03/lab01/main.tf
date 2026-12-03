@@ -2,7 +2,7 @@
 resource "aws_security_group" "this" {
   name = "${local.namespace}-sg-this"
 
-    egress {
+  egress {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
@@ -23,7 +23,7 @@ resource "aws_security_group" "this" {
 resource "aws_security_group" "that" {
   name = "${local.namespace}-sg-that"
 
-    egress {
+  egress {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
@@ -37,8 +37,8 @@ resource "aws_security_group" "that" {
   }
 
   lifecycle {
-    ignore_changes = [tags]
+    ignore_changes        = [tags]
     create_before_destroy = true
-  #  replace_triggered_by = [aws_security_group.this]
+    #  replace_triggered_by = [aws_security_group.this]
   }
 }
